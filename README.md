@@ -1,73 +1,77 @@
-# React + TypeScript + Vite
+Integrative Programming
+IT15 Final Project
+A streamlined administrative platform developed using a decoupled full-stack architecture. This system focuses on data integration, providing a centralized dashboard for student metrics, academic trends, and real-time campus weather updates.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+System Capabilities
+Performance Metrics: Instant calculation of total enrollment and academic program counts.
 
-Currently, two official plugins are available:
+Data Visualization Modules:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Attendance Trends: Linear analysis of student presence over specific periods.
 
-## React Compiler
+Program Distribution: A breakdown of student density per academic unit.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Enrollment Statistics: Bar graphs representing monthly registration growth.
 
-## Expanding the ESLint configuration
+External API Integration: Live meteorological data for Tagum City, powered by the Open-Meteo API.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Unified Registry: A comprehensive student management interface with real-time search and filtering.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Protected Access: Secure login gateway utilizing JSON Web Token (JWT) technology.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Technical Stack
+Presentation Layer (Frontend)
+React.js & TypeScript: For modular, type-safe interface components.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Tailwind CSS: Modern utility-first styling with high-depth UI elements.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Chart.js: Robust library for rendering analytical data visualizations.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Lucide React: A consistent set of vector icons for improved UX.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Axios: Handling all asynchronous HTTP communication with the backend.
+
+Logic Layer (Backend)
+Laravel Framework: Managing the RESTful API and business logic.
+
+MySQL Database: Relational data storage for consistency and speed.
+
+Eloquent ORM: Advanced mapping of database entities and relationships.
+
+Database Architecture and API
+Core Tables
+users: Administrative credentials for secure system entry.
+
+students: Comprehensive learner profiles and registration details.
+
+courses: Structural data for different departments and program titles.
+
+school_days: Time-stamped logs used for attendance reporting.
+
+Installation and Setup
+1. Backend Configuration (Laravel)
+Bash
+# Obtain the project files
+git clone [repository-link]
+
+# Install PHP dependencies
+composer install
+
+# Configure environment settings
+cp .env.example .env
+php artisan key:generate
+
+# Build the database structure
+php artisan migrate --seed
+
+# Start the API service
+php artisan serve
+2. Frontend Configuration (React)
+Bash
+# Install required JavaScript packages
+npm install
+
+# Run the development interface
+npm run dev
+Architectural Philosophy
+This project demonstrates an Integrative Programming approach by bridging a standalone React frontend with a Laravel-powered backend. The system architecture emphasizes the separation of concerns, ensuring that the user interface remains responsive while the server manages data integrity and security through a RESTful API.
