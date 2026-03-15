@@ -1,4 +1,5 @@
 Integrative Programming
+Christopher John Bautista
 IT15 Final Project
 A streamlined administrative platform developed using a decoupled full-stack architecture. This system focuses on data integration, providing a centralized dashboard for student metrics, academic trends, and real-time campus weather updates.
 
